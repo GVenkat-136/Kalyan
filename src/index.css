@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #07050e;
+  --color-voidAlt: #0b0818;
+  --color-indigoDeep: #0f0b1e;
+  --color-indigoRaise: #17112e;
+  --color-chalk: #f6f5fa;
+  --color-lavender: #b5aed0;
+  --color-volt: #c8ff00;
+  --color-voltHover: #d9ff4d;
+  --color-violetCore: #8b5cf6;
+  --color-violetBright: #c4b5fd;
+  --color-coral: #ff5e7e;
+  --color-edge: rgba(167, 139, 250, 0.24);
+
+  --font-display: "Unbounded", sans-serif;
+  --font-sans: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #07050e;
+    color: #f6f5fa;
+    font-family: "Outfit", sans-serif;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07050e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #8b5cf6;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c8ff00;
+  }
+}
+
+@keyframes heroOrbDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+  }
+}
+
+@keyframes heroOrbDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes gradientSweep {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes heroEntrance {
+  from {
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stagePulseIn {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pipelineDash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.hero-orb-a {
+  animation: heroOrbDriftA 14s ease-in-out infinite;
+}
+
+.hero-orb-b {
+  animation: heroOrbDriftB 18s ease-in-out infinite;
+}
+
+.gradient-kinetic {
+  background: linear-gradient(110deg, #f6f5fa 0%, #c8ff00 38%, #c4b5fd 70%, #ff5e7e 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientSweep 7s linear infinite;
+}
+
+.hero-stagger {
+  animation: heroEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stage-enter {
+  animation: stagePulseIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pipeline-dash {
+  animation: pipelineDash 1.4s linear infinite;
+}
+
+.chamfer-box {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+.tilt-surface {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.tilt-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    500px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(200, 255, 0, 0.09),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tilt-surface:hover::before {
+  opacity: 1;
+}
+
+.spring-btn {
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.spring-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.input-line {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(181, 174, 208, 0.35);
+  transition: border-color 0.3s ease;
+}
+
+.input-line:focus {
+  outline: none;
+  border-bottom-color: #c8ff00;
+}
+
+.kinetic-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kinetic-cursor {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-a,
+  .hero-orb-b,
+  .gradient-kinetic,
+  .hero-stagger,
+  .stage-enter,
+  .pipeline-dash {
+    animation: none !important;
+  }
+
+  .spring-btn,
+  .tilt-surface {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+  }
+}

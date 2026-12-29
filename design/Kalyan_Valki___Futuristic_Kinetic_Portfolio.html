@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalyan Valki — Futuristic Security Engineer Portfolio</title>
+
+  <!-- Google Fonts: Unbounded (Display), Outfit (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN + Inline Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#07050E',
+            voidAlt: '#0B0818',
+            indigoDeep: '#0F0B1E',
+            indigoRaise: '#17112E',
+            chalk: '#F6F5FA',
+            lavender: '#B5AED0',
+            volt: '#C8FF00',
+            voltHover: '#D9FF4D',
+            violetCore: '#8B5CF6',
+            violetBright: '#C4B5FD',
+            coral: '#FF5E7E',
+            edge: 'rgba(167, 139, 250, 0.24)'
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    html, body {
+      background-color: #07050E;
+      color: #F6F5FA;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes heroOrbDriftA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(4%, -5%, 0) scale(1.08); }
+    }
+
+    @keyframes heroOrbDriftB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-5%, 4%, 0) scale(1.06); }
+    }
+
+    .hero-orb-a {
+      animation: heroOrbDriftA 14s ease-in-out infinite;
+    }
+
+    .hero-orb-b {
+      animation: heroOrbDriftB 18s ease-in-out infinite;
+    }
+
+    /* Expressive Gradient Text Sweep */
+    .gradient-kinetic {
+      background: linear-gradient(110deg, #F6F5FA 0%, #C8FF00 38%, #C4B5FD 70%, #FF5E7E 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientSweep 7s linear infinite;
+    }
+
+    @keyframes gradientSweep {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Asymmetrical Chamfered Clip Paths */
+    .chamfer-box {
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    .chamfer-sm {
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    /* Direction-aware Spotlight & 3D Tilt */
+    .tilt-surface {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .tilt-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 255, 0, 0.09), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tilt-surface:hover::before {
+      opacity: 1;
+    }
+
+    /* Spring Overshoot Transitions */
+    .spring-btn {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .spring-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Custom Magnetic Cursor (Pointer devices only) */
+    @media (hover: hover) and (pointer: fine) {
+      #kinetic-cursor {
+        display: block;
+      }
+    }
+
+    /* Focus Underline Animation */
+    .input-line {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(181, 174, 208, 0.35);
+      transition: border-color 0.3s ease;
+    }
+    .input-line:focus {
+      outline: none;
+      border-bottom-color: #C8FF00;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07050E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8B5CF6;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8FF00;
+    }
+  </style>
+</head>
+<body class="bg-void text-chalk antialiased selection:bg-volt selection:text-void">
+
+  <!-- Custom Inertia Cursor -->
+  <div id="kinetic-cursor" class="hidden fixed top-0 left-0 w-7 h-7 rounded-full border border-volt/80 pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 mix-blend-difference">
+    <div class="w-1.5 h-1.5 bg-volt rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+  </div>
+
+  <!-- Floating Kinetic Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-edge bg-void/90 backdrop-blur-md">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#identity" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 bg-volt text-void font-display font-extrabold text-sm flex items-center justify-center chamfer-sm transition-transform duration-300 group-hover:rotate-12">
+          KV
+        </span>
+        <div>
+          <p class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase text-chalk">Kalyan Valki</p>
+          <p class="font-mono text-[10px] tracking-widest uppercase text-lavender">Security Engineer // CEH v12</p>
+        </div>
+      </a>
+
+      <!-- Desktop Kinetic Nav -->
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-xs uppercase tracking-widest">
+        <a href="#identity" class="text-lavender hover:text-volt transition-colors">01.Identity</a>
+        <a href="#operations" class="text-lavender hover:text-volt transition-colors">02.Operations</a>
+        <a href="#utilities" class="text-lavender hover:text-volt transition-colors">03.Utilities</a>
+        <a href="#arsenal" class="text-lavender hover:text-volt transition-colors">04.Arsenal</a>
+        <a href="#credentials" class="text-lavender hover:text-volt transition-colors">05.Credentials</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#transmission" class="magnetic-target spring-btn inline-flex items-center gap-2 bg-volt hover:bg-voltHover text-void font-mono text-xs font-semibold uppercase tracking-wider px-4 py-2.5 chamfer-sm">
+          <span>Initiate Contact</span>
+          <svg class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-nav-btn" aria-label="Toggle Navigation" class="lg:hidden w-10 h-10 border border-edge bg-indigoDeep flex items-center justify-center text-chalk hover:border-volt transition-colors">
+          <svg id="mobile-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M10 17h10" stroke-linecap="round"/>
+          </svg>
+          <svg id="mobile-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-edge bg-indigoDeep px-5 py-5">
+      <div class="grid grid-cols-2 gap-3 font-mono text-xs uppercase tracking-wider">
+        <a href="#identity" class="mobile-nav-link py-2.5 px-3 border border-edge text-chalk hover:border-volt hover:text-volt">01. Identity</a>
+        <a href="#operations" class="mobile-nav-link py-2.5 px-3 border border-edge text-chalk hover:border-volt hover:text-volt">02. Operations</a>
+        <a href="#utilities" class="mobile-nav-link py-2.5 px-3 border border-edge text-chalk hover:border-volt hover:text-volt">03. Utilities</a>
+        <a href="#arsenal" class="mobile-nav-link py-2.5 px-3 border border-edge text-chalk hover:border-volt hover:text-volt">04. Arsenal</a>
+        <a href="#credentials" class="mobile-nav-link py-2.5 px-3 border border-edge text-chalk hover:border-volt hover:text-volt">05. Credentials</a>
+        <a href="#transmission" class="mobile-nav-link py-2.5 px-3 border border-volt bg-volt text-void font-semibold">06. Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Edge Vertical Telemetry Rail (Desktop) -->
+  <aside class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3">
+    <span class="font-mono text-[10px] tracking-widest uppercase text-lavender [writing-mode:vertical-rl] rotate-180">VELOCITY</span>
+    <div class="w-1 h-28 bg-indigoRaise relative overflow-hidden">
+      <div id="scroll-velocity-bar" class="w-full bg-gradient-to-b from-volt via-violetCore to-coral h-1/3 transition-all duration-150"></div>
+    </div>
+    <div class="flex flex-col gap-2 pt-2">
+      <a href="#identity" data-rail="identity" class="rail-dot w-2.5 h-2.5 border border-volt bg-volt transition-all" title="Identity"></a>
+      <a href="#operations" data-rail="operations" class="rail-dot w-2.5 h-2.5 border border-lavender/50 hover:border-volt transition-all" title="Operations"></a>
+      <a href="#utilities" data-rail="utilities" class="rail-dot w-2.5 h-2.5 border border-lavender/50 hover:border-volt transition-all" title="Utilities"></a>
+      <a href="#arsenal" data-rail="arsenal" class="rail-dot w-2.5 h-2.5 border border-lavender/50 hover:border-volt transition-all" title="Arsenal"></a>
+      <a href="#credentials" data-rail="credentials" class="rail-dot w-2.5 h-2.5 border border-lavender/50 hover:border-volt transition-all" title="Credentials"></a>
+      <a href="#transmission" data-rail="transmission" class="rail-dot w-2.5 h-2.5 border border-lavender/50 hover:border-volt transition-all" title="Contact"></a>
+    </div>
+  </aside>
+
+  <main class="relative z-10">
+
+    <!-- =====================================================================
+         SECTION 01: IDENTITY (CENTERED HERO WITH ANIMATED KINETIC BACKDROP)
+    ====================================================================== -->
+    <section id="identity" class="relative bg-void overflow-hidden">
+      <!-- Rich Animated Hero Background Layer -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="hero-orb-a absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-violetCore/20 blur-[110px]"></div>
+        <div class="hero-orb-b absolute top-1/3 right-1/4 w-[360px] h-[360px] rounded-full bg-coral/15 blur-[110px]"></div>
+        <div class="hero-orb-a absolute bottom-8 left-1/2 -translate-x-1/2 w-[320px] h-[220px] rounded-full bg-volt/10 blur-[100px]"></div>
+        <canvas id="hero-bg-canvas" class="absolute inset-0 w-full h-full opacity-80"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-b from-void/30 via-transparent to-void"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 pt-14 pb-20 lg:pt-24 lg:pb-28">
+        <div class="max-w-4xl mx-auto text-center flex flex-col items-center space-y-7">
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 bg-indigoDeep/90 border border-edge backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-volt animate-pulse"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-violetBright">01 // AppSec • DevSecOps • VAPT</span>
+          </div>
+
+          <h1 class="hero-stagger font-display font-extrabold text-3xl sm:text-5xl lg:text-[58px] leading-tight tracking-tight text-chalk">
+            Breaking Attack Surfaces.
+            <span class="block mt-2 gradient-kinetic">Engineering Shift-Left Defense.</span>
+          </h1>
+
+          <p class="hero-stagger text-base sm:text-lg text-lavender leading-relaxed max-w-2xl mx-auto">
+            Security Engineer with 3+ years of experience across application security, DevSecOps, and vulnerability management in web, mobile, API, and network environments. I build automated CI/CD security gates and execute manual penetration testing to surface business-logic flaws and accelerate remediation in regulated enterprise systems.
+          </p>
+
+          <!-- Centered Telemetry Bar -->
+          <div class="hero-stagger grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full max-w-3xl mx-auto pt-3">
+            <div class="bg-indigoDeep/80 border border-edge border-t-2 border-t-volt px-4 py-3.5 text-center backdrop-blur-sm">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-lavender">Experience</p>
+              <p class="font-display text-lg font-bold text-chalk mt-0.5">3+ Years</p>
+            </div>
+            <div class="bg-indigoDeep/80 border border-edge border-t-2 border-t-violetCore px-4 py-3.5 text-center backdrop-blur-sm">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-lavender">Practice</p>
+              <p class="font-display text-lg font-bold text-chalk mt-0.5">QualiZeal</p>
+            </div>
+            <div class="bg-indigoDeep/80 border border-edge border-t-2 border-t-coral px-4 py-3.5 text-center backdrop-blur-sm">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-lavender">Certification</p>
+              <p class="font-display text-lg font-bold text-volt mt-0.5">CEH v12</p>
+            </div>
+            <div class="bg-indigoDeep/80 border border-edge border-t-2 border-t-lavender/60 px-4 py-3.5 text-center backdrop-blur-sm">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-lavender">Base</p>
+              <p class="font-display text-lg font-bold text-chalk mt-0.5">Hyderabad</p>
+            </div>
+          </div>
+
+          <!-- Centered Magnetic Action Cluster -->
+          <div class="hero-stagger flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a href="#operations" class="magnetic-target spring-btn inline-flex items-center gap-3 bg-volt hover:bg-voltHover text-void font-mono text-xs font-bold uppercase tracking-wider px-6 py-3.5 chamfer-sm">
+              <span>Explore Field Operations</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#utilities" class="magnetic-target spring-btn inline-flex items-center gap-3 border border-violetCore bg-indigoDeep/90 hover:border-volt text-chalk hover:text-volt font-mono text-xs font-semibold uppercase tracking-wider px-6 py-3.5 chamfer-sm">
+              <span>Inspect 5 Security Utilities</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Modern Chamfered Seam: Void -> VoidAlt -->
+      <div class="relative w-full overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-9 sm:h-12 -mb-px">
+          <defs>
+            <linearGradient id="seam-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+              <stop offset="32%" stop-color="#8B5CF6" stop-opacity="0.55"/>
+              <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.85"/>
+              <stop offset="68%" stop-color="#8B5CF6" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,48 L0,36 L420,36 L456,12 L984,12 L1020,36 L1440,36 L1440,48 Z" fill="#0B0818"/>
+          <path d="M0,36 L420,36 L456,12 L984,12 L1020,36 L1440,36" fill="none" stroke="url(#seam-grad-1)" stroke-width="1.5"/>
+          <rect x="716" y="8" width="8" height="8" transform="rotate(45 720 12)" fill="#07050E" stroke="#C8FF00" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02: FIELD OPERATIONS (ASYMMETRICAL ENGAGEMENT TIMELINE)
+    ====================================================================== -->
+    <section id="operations" class="relative bg-voidAlt">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="hero-orb-b absolute top-16 -left-20 w-[380px] h-[380px] rounded-full bg-coral/15 blur-[110px]"></div>
+        <div class="hero-orb-a absolute bottom-20 right-10 w-[400px] h-[400px] rounded-full bg-violetCore/15 blur-[120px]"></div>
+        <canvas class="section-bg-canvas absolute inset-0 w-full h-full opacity-75" data-bg="streams"></canvas>
+      </div>
+      <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Sticky Command Column -->
+        <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">02 // Field Operations (2023–Present)</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl leading-tight text-chalk">
+            QualiZeal
+            <span class="block text-violetBright text-xl sm:text-2xl mt-1">Security Engineer</span>
+          </h2>
+          <p class="text-sm sm:text-base text-lavender leading-relaxed">
+            Leading end-to-end application security, DevSecOps pipeline automation, and penetration testing for U.S.-based enterprise platforms across regulated compliance and global consumer domains.
+          </p>
+
+          <!-- Custom Domain Illustration: Animated Shift-Left Pipeline SVG -->
+          <div class="bg-indigoDeep border border-edge p-4 chamfer-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-lavender">SHIFT-LEFT FLOW</span>
+              <span class="font-mono text-[11px] text-volt">CI/CD ACTIVE</span>
+            </div>
+            <svg viewBox="0 0 320 92" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 46 H296" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle cx="32" cy="46" r="14" fill="#17112E" stroke="#C8FF00" stroke-width="2"/>
+              <text x="32" y="50" text-anchor="middle" fill="#C8FF00" font-size="9" font-family="JetBrains Mono">CODE</text>
+
+              <circle cx="116" cy="46" r="14" fill="#17112E" stroke="#8B5CF6" stroke-width="2"/>
+              <text x="116" y="50" text-anchor="middle" fill="#F6F5FA" font-size="9" font-family="JetBrains Mono">SAST</text>
+
+              <circle cx="204" cy="46" r="14" fill="#17112E" stroke="#FF5E7E" stroke-width="2"/>
+              <text x="204" y="50" text-anchor="middle" fill="#F6F5FA" font-size="9" font-family="JetBrains Mono">DAST</text>
+
+              <circle cx="288" cy="46" r="14" fill="#C8FF00"/>
+              <text x="288" y="50" text-anchor="middle" fill="#07050E" font-size="9" font-weight="bold" font-family="JetBrains Mono">PROD</text>
+
+              <text x="32" y="78" text-anchor="middle" fill="#B5AED0" font-size="8" font-family="JetBrains Mono">Secrets</text>
+              <text x="116" y="78" text-anchor="middle" fill="#B5AED0" font-size="8" font-family="JetBrains Mono">SCA/SBOM</text>
+              <text x="204" y="78" text-anchor="middle" fill="#B5AED0" font-size="8" font-family="JetBrains Mono">Container</text>
+              <text x="288" y="78" text-anchor="middle" fill="#C8FF00" font-size="8" font-family="JetBrains Mono">Verified</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Staggered Engagement Dossiers -->
+        <div class="lg:col-span-8 space-y-8">
+
+          <!-- Project #2 -->
+          <article class="tilt-surface bg-indigoDeep border border-edge hover:border-volt/60 p-6 sm:p-8 chamfer-box">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-edge pb-4 mb-5">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-volt">Engagement 02</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-chalk mt-1">U.S.-Based Cruise Client</h3>
+              </div>
+              <span class="font-mono text-xs uppercase tracking-wider px-3 py-1 bg-indigoRaise border border-violetCore/50 text-violetBright">
+                Web • Mobile • DevSecOps
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm sm:text-base text-lavender leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="text-volt font-mono mt-1">▹</span>
+                <span>Performed DAST and SAST on B2B, B2C, and internal web applications for a global cruise line.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-volt font-mono mt-1">▹</span>
+                <span>Integrated Trivy container scanning into the CI/CD pipeline, automating detection of CVEs, misconfigurations, and license issues in Docker images before deployment.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-volt font-mono mt-1">▹</span>
+                <span>Executed comprehensive Android mobile application security testing using MobSF, identifying static and dynamic security weaknesses.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-volt font-mono mt-1">▹</span>
+                <span>Performed manual penetration testing to detect logical vulnerabilities and business logic flaws.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-volt font-mono mt-1">▹</span>
+                <span>Documented vulnerabilities, created Jira tickets, and conducted retesting to validate remediation.</span>
+              </li>
+            </ul>
+
+            <div class="mt-6 pt-4 border-t border-edge flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span class="text-coral uppercase tracking-wider mr-1">Stack:</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Burp Suite Professional</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">MobSF</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">HCL AppScan</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Trivy</span>
+            </div>
+          </article>
+
+          <!-- Project #1 (Offset Asymmetrical Margin on Desktop) -->
+          <article class="tilt-surface lg:ml-8 bg-indigoDeep border border-edge hover:border-coral/70 p-6 sm:p-8 chamfer-box">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-edge pb-4 mb-5">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-coral">Engagement 01</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-chalk mt-1">U.S.-Based Regulatory Compliance Client</h3>
+              </div>
+              <span class="font-mono text-xs uppercase tracking-wider px-3 py-1 bg-indigoRaise border border-coral/40 text-chalk">
+                Network • AppSec • DevSecOps
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm sm:text-base text-lavender leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="text-coral font-mono mt-1">▹</span>
+                <span>Conducted infrastructure and network penetration testing using Nessus and Nmap, uncovering misconfigurations and exploitable vulnerabilities across enterprise environments.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-coral font-mono mt-1">▹</span>
+                <span>Performed SAST and DAST across the SDLC aligned with OWASP Top 10 and CWE standards, plus REST API testing aligned with OWASP API Security Top 10.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-coral font-mono mt-1">▹</span>
+                <span>Integrated Trivy container scanning into Jenkins CI/CD pipelines and implemented Trufflehog secret detection to catch hardcoded credentials.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-coral font-mono mt-1">▹</span>
+                <span>Supported SCA using Snyk to identify open-source vulnerabilities, ensure license compliance, reduce supply chain risk, and generate SBOMs.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-coral font-mono mt-1">▹</span>
+                <span>Collaborated with stakeholders to validate fixes, retest vulnerabilities, and maintain compliance-aligned documentation in Jira.</span>
+              </li>
+            </ul>
+
+            <div class="mt-6 pt-4 border-t border-edge flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span class="text-coral uppercase tracking-wider mr-1">Stack:</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Kali Linux</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Nessus</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Burp Suite Pro</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Jenkins</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Semgrep</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">OWASP ZAP</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Snyk</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Trivy</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Trufflehog</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">SonarQube</span>
+              <span class="px-2.5 py-1 bg-void border border-edge text-chalk">Postman</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+      </div>
+      <!-- Modern Chamfered Seam: VoidAlt -> Void -->
+      <div class="relative w-full overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-9 sm:h-12 -mb-px">
+          <defs>
+            <linearGradient id="seam-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+              <stop offset="35%" stop-color="#C8FF00" stop-opacity="0.65"/>
+              <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.8"/>
+              <stop offset="65%" stop-color="#FF5E7E" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,48 L0,12 L460,12 L496,36 L944,36 L980,12 L1440,12 L1440,48 Z" fill="#07050E"/>
+          <path d="M0,12 L460,12 L496,36 L944,36 L980,12 L1440,12" fill="none" stroke="url(#seam-grad-2)" stroke-width="1.5"/>
+          <line x1="680" y1="36" x2="760" y2="36" stroke="#C8FF00" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03: ENGINEERED SECURITY UTILITIES (INTERACTIVE STAGE)
+    ====================================================================== -->
+    <section id="utilities" class="relative bg-void">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="hero-orb-a absolute -top-16 right-1/4 w-[380px] h-[380px] rounded-full bg-volt/10 blur-[110px]"></div>
+        <div class="hero-orb-b absolute bottom-10 left-10 w-[360px] h-[360px] rounded-full bg-violetCore/15 blur-[120px]"></div>
+        <canvas class="section-bg-canvas absolute inset-0 w-full h-full opacity-75" data-bg="radar"></canvas>
+      </div>
+      <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">03 // Innovations &amp; Custom Tooling</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-chalk mt-2">Engineered Security Utilities</h2>
+        </div>
+        <p class="text-sm sm:text-base text-lavender max-w-md">
+          Custom-built automation, offensive scanners, and ML/LLM-driven security utilities engineered to eliminate manual bottlenecks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Selector List -->
+        <div class="lg:col-span-5 flex flex-col gap-2.5" id="utility-tabs">
+          <button data-util="0" class="util-btn text-left p-4 border border-volt bg-volt text-void font-mono transition-all duration-300 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest opacity-80 block">01 // ML Runtime Defense</span>
+              <span class="font-display font-bold text-sm sm:text-base">Proactive Defense Engine</span>
+            </div>
+            <span class="text-lg font-bold">→</span>
+          </button>
+
+          <button data-util="1" class="util-btn text-left p-4 border border-edge bg-indigoDeep hover:border-volt text-chalk font-mono transition-all duration-300 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-lavender block">02 // Automated Extraction</span>
+              <span class="font-display font-bold text-sm sm:text-base">Report Parser</span>
+            </div>
+            <span class="text-lg text-lavender">→</span>
+          </button>
+
+          <button data-util="2" class="util-btn text-left p-4 border border-edge bg-indigoDeep hover:border-volt text-chalk font-mono transition-all duration-300 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-lavender block">03 // Python Offensive Utility</span>
+              <span class="font-display font-bold text-sm sm:text-base">Broken Authentication Scanner</span>
+            </div>
+            <span class="text-lg text-lavender">→</span>
+          </button>
+
+          <button data-util="3" class="util-btn text-left p-4 border border-edge bg-indigoDeep hover:border-volt text-chalk font-mono transition-all duration-300 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-lavender block">04 // Remediation Workflow</span>
+              <span class="font-display font-bold text-sm sm:text-base">Jira Ticket Creator</span>
+            </div>
+            <span class="text-lg text-lavender">→</span>
+          </button>
+
+          <button data-util="4" class="util-btn text-left p-4 border border-edge bg-indigoDeep hover:border-volt text-chalk font-mono transition-all duration-300 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-lavender block">05 // AI Telemetry</span>
+              <span class="font-display font-bold text-sm sm:text-base">LLM Security Insights Integration</span>
+            </div>
+            <span class="text-lg text-lavender">→</span>
+          </button>
+        </div>
+
+        <!-- Interactive Detail Stage -->
+        <div class="lg:col-span-7 bg-indigoDeep border border-violetCore/50 p-6 sm:p-8 chamfer-box flex flex-col justify-between relative overflow-hidden">
+
+          <div id="utility-stage-content" class="space-y-6 relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-edge pb-4">
+              <span id="util-badge" class="font-mono text-xs uppercase tracking-widest text-volt">ML RUNTIME PROTECTION</span>
+              <span id="util-index" class="font-mono text-xs text-lavender">UTILITY // 01 OF 05</span>
+            </div>
+
+            <h3 id="util-title" class="font-display font-bold text-2xl sm:text-3xl text-chalk">Proactive Defense Engine</h3>
+
+            <p id="util-desc" class="text-base sm:text-lg text-lavender leading-relaxed">
+              ML-based utility for real-time detection and blocking of SQL injection, XSS, OS command injection, and server-side template injection (SSTI) in web applications.
+            </p>
+
+            <!-- Morphing Architectural Visual -->
+            <div class="bg-void border border-edge p-4">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-lavender mb-3">ARCHITECTURE SIGNAL</p>
+              <div id="util-visual" class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                <span class="px-3 py-1.5 bg-indigoRaise border border-volt/50 text-volt">HTTP Request</span>
+                <span class="text-lavender">→</span>
+                <span class="px-3 py-1.5 bg-indigoRaise border border-violetCore/50 text-chalk">ML Feature Classifier</span>
+                <span class="text-lavender">→</span>
+                <span class="px-3 py-1.5 bg-indigoRaise border border-coral/50 text-coral">Block SQLi / XSS / SSTI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-edge flex flex-wrap items-center justify-between gap-3 font-mono text-xs relative z-10">
+            <span id="util-tags" class="text-violetBright">SQL Injection • XSS • OS Command Injection • SSTI</span>
+            <span class="text-volt">CUSTOM BUILT</span>
+          </div>
+        </div>
+      </div>
+      </div>
+      <!-- Modern Chamfered Seam: Void -> VoidAlt -->
+      <div class="relative w-full overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-9 sm:h-12 -mb-px">
+          <defs>
+            <linearGradient id="seam-grad-3" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.1"/>
+              <stop offset="44%" stop-color="#8B5CF6" stop-opacity="0.8"/>
+              <stop offset="56%" stop-color="#C8FF00" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,48 L0,14 L620,14 L656,38 L1440,38 L1440,48 Z" fill="#0B0818"/>
+          <path d="M0,14 L620,14 L656,38 L1440,38" fill="none" stroke="url(#seam-grad-3)" stroke-width="1.5"/>
+          <circle cx="638" cy="26" r="3.5" fill="#07050E" stroke="#C8FF00" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04: TECHNICAL ARSENAL (INTERACTIVE DOMAIN FILTER)
+    ====================================================================== -->
+    <section id="arsenal" class="relative bg-voidAlt">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="hero-orb-b absolute top-12 left-1/3 w-[380px] h-[380px] rounded-full bg-violetCore/15 blur-[110px]"></div>
+        <div class="hero-orb-a absolute bottom-12 right-12 w-[340px] h-[340px] rounded-full bg-coral/10 blur-[110px]"></div>
+        <canvas class="section-bg-canvas absolute inset-0 w-full h-full opacity-75" data-bg="matrix"></canvas>
+      </div>
+      <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">04 // Technical Competencies</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-chalk mt-2">Security Arsenal</h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs" id="arsenal-filters">
+          <button data-filter="all" class="filter-btn px-3.5 py-2 bg-volt text-void font-bold uppercase tracking-wider transition-colors">All</button>
+          <button data-filter="offensive" class="filter-btn px-3.5 py-2 bg-indigoDeep border border-edge text-lavender hover:border-volt hover:text-volt uppercase tracking-wider transition-colors">Offensive &amp; VAPT</button>
+          <button data-filter="devsecops" class="filter-btn px-3.5 py-2 bg-indigoDeep border border-edge text-lavender hover:border-volt hover:text-volt uppercase tracking-wider transition-colors">DevSecOps &amp; SAST</button>
+          <button data-filter="mobile" class="filter-btn px-3.5 py-2 bg-indigoDeep border border-edge text-lavender hover:border-volt hover:text-volt uppercase tracking-wider transition-colors">Mobile &amp; Container</button>
+          <button data-filter="standards" class="filter-btn px-3.5 py-2 bg-indigoDeep border border-edge text-lavender hover:border-volt hover:text-volt uppercase tracking-wider transition-colors">Code &amp; Standards</button>
+        </div>
+      </div>
+
+      <!-- Asymmetrical 2-Column Kinetic Matrix (Not a generic 3-col SaaS grid) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="arsenal-list">
+        <div data-cat="offensive" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-volt border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">Security Domains</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">VAPT, SAST, DAST, API Security, Mobile Security, Container Security, SCA, Network &amp; Infrastructure Assessment</p>
+        </div>
+
+        <div data-cat="devsecops" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-violetCore border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-violetBright">CI/CD &amp; DevSecOps</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">Jenkins, GitHub Actions, shift-left pipeline integration</p>
+        </div>
+
+        <div data-cat="devsecops" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-violetCore border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-violetBright">SAST Tools</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">Fortify, SonarQube, Semgrep, HCL AppScan, Snyk</p>
+        </div>
+
+        <div data-cat="offensive" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-coral border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-coral">DAST Tools</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">OWASP ZAP, Burp Suite Professional, Arachni</p>
+        </div>
+
+        <div data-cat="mobile" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-volt border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">Container &amp; SCA</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">Trivy, Snyk, Dependency-Check, SBOM generation</p>
+        </div>
+
+        <div data-cat="devsecops" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-coral border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-coral">Secret Detection</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">Trufflehog, GitLeaks</p>
+        </div>
+
+        <div data-cat="mobile" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-violetCore border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-violetBright">Mobile Security</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">MobSF, APKTool, JADX, Drozer, Frida</p>
+        </div>
+
+        <div data-cat="offensive" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-coral border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-coral">Network Security</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">Nessus, Nmap, Kali Linux</p>
+        </div>
+
+        <div data-cat="standards" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-volt border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">Programming</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">Python, Java, SQL</p>
+        </div>
+
+        <div data-cat="standards" class="arsenal-item p-5 bg-indigoDeep border-l-4 border-violetCore border-t border-r border-b border-edge">
+          <p class="font-mono text-xs uppercase tracking-widest text-violetBright">Standards &amp; Other</p>
+          <p class="text-sm sm:text-base text-chalk mt-2 leading-relaxed">OWASP Top 10, CWE, MITRE ATT&amp;CK, MITRE ATLAS, NIST, Jira, Postman, LLM/AI-driven security analytics</p>
+        </div>
+      </div>
+      </div>
+      <!-- Modern Chamfered Seam: VoidAlt -> Void -->
+      <div class="relative w-full overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-9 sm:h-12 -mb-px">
+          <defs>
+            <linearGradient id="seam-grad-4" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.1"/>
+              <stop offset="48%" stop-color="#FF5E7E" stop-opacity="0.75"/>
+              <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,48 L0,38 L784,38 L820,14 L1440,14 L1440,48 Z" fill="#07050E"/>
+          <path d="M0,38 L784,38 L820,14 L1440,14" fill="none" stroke="url(#seam-grad-4)" stroke-width="1.5"/>
+          <circle cx="802" cy="26" r="3.5" fill="#0B0818" stroke="#FF5E7E" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 05: CREDENTIALS, EDUCATION & RECOGNITION
+    ====================================================================== -->
+    <section id="credentials" class="relative bg-void">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="hero-orb-a absolute top-10 right-16 w-[380px] h-[380px] rounded-full bg-violetCore/15 blur-[110px]"></div>
+        <div class="hero-orb-b absolute bottom-8 left-1/4 w-[340px] h-[260px] rounded-full bg-volt/10 blur-[110px]"></div>
+        <canvas class="section-bg-canvas absolute inset-0 w-full h-full opacity-75" data-bg="waves"></canvas>
+      </div>
+      <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <p class="font-mono text-xs uppercase tracking-widest text-volt mb-2">05 // Credentials &amp; Recognition</p>
+      <h2 class="font-display font-bold text-2xl sm:text-4xl text-chalk mb-10">Verified Foundations</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- High-Contrast Volt Certification Block -->
+        <div class="lg:col-span-5 bg-volt text-void p-7 chamfer-box flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest font-bold">CERTIFICATION</span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-3 leading-tight">
+              Certified Ethical Hacker (CEH v12)
+            </h3>
+            <p class="font-mono text-sm mt-2 font-semibold">EC-Council</p>
+          </div>
+          <p class="font-mono text-xs uppercase tracking-widest mt-8 pt-4 border-t border-void/25">
+            OFFENSIVE &amp; DEFENSIVE SECURITY BENCHMARK
+          </p>
+        </div>
+
+        <!-- Education + Awards + Hobbies -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-indigoDeep border border-edge p-6 chamfer-sm">
+            <span class="font-mono text-xs uppercase tracking-widest text-violetBright">EDUCATION</span>
+            <h3 class="font-display font-bold text-xl text-chalk mt-3">B.E. in Information Technology</h3>
+            <p class="text-sm text-lavender mt-2">Osmania University • 2023</p>
+          </div>
+
+          <div class="bg-indigoDeep border border-edge p-6 chamfer-sm">
+            <span class="font-mono text-xs uppercase tracking-widest text-coral">ACHIEVEMENT</span>
+            <h3 class="font-display font-bold text-xl text-chalk mt-3">Rockstar Award &amp; Certificate of Appreciation</h3>
+            <p class="text-sm text-lavender mt-2">Awarded for exceptional performance in security engineering.</p>
+          </div>
+
+          <div class="sm:col-span-2 bg-indigoDeep border border-edge p-6 flex flex-wrap items-center justify-between gap-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-volt">BEYOND THE TERMINAL // HOBBIES</span>
+            <p class="font-mono text-xs sm:text-sm text-chalk">Playing Chess • Reading Books • Travelling • Surfing Internet</p>
+          </div>
+        </div>
+      </div>
+      </div>
+      <!-- Modern Chamfered Seam: Void -> VoidAlt -->
+      <div class="relative w-full overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-9 sm:h-12 -mb-px">
+          <defs>
+            <linearGradient id="seam-grad-5" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+              <stop offset="32%" stop-color="#8B5CF6" stop-opacity="0.55"/>
+              <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.85"/>
+              <stop offset="68%" stop-color="#8B5CF6" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,48 L0,36 L420,36 L456,12 L984,12 L1020,36 L1440,36 L1440,48 Z" fill="#0B0818"/>
+          <path d="M0,36 L420,36 L456,12 L984,12 L1020,36 L1440,36" fill="none" stroke="url(#seam-grad-5)" stroke-width="1.5"/>
+          <rect x="716" y="8" width="8" height="8" transform="rotate(45 720 12)" fill="#07050E" stroke="#C8FF00" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 06: TRANSMISSION / CONTACT
+    ====================================================================== -->
+    <section id="transmission" class="relative bg-voidAlt">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="hero-orb-b absolute top-16 left-16 w-[360px] h-[360px] rounded-full bg-coral/15 blur-[110px]"></div>
+        <div class="hero-orb-a absolute bottom-12 right-1/4 w-[360px] h-[360px] rounded-full bg-volt/10 blur-[110px]"></div>
+        <canvas class="section-bg-canvas absolute inset-0 w-full h-full opacity-75" data-bg="sonar"></canvas>
+      </div>
+      <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Coordinates & Copy Actions -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">06 // Direct Transmission</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-chalk">
+            Initiate a Security Conversation.
+          </h2>
+          <p class="text-sm sm:text-base text-lavender leading-relaxed">
+            Available for Application Security Engineering, DevSecOps pipeline architecture, and enterprise penetration testing engagements.
+          </p>
+
+          <div class="space-y-3 pt-2 font-mono text-xs sm:text-sm">
+            <button data-copy="kalyanvalki2000@gmail.com" class="copy-btn w-full flex items-center justify-between gap-3 p-4 bg-indigoDeep border border-edge hover:border-volt text-left transition-colors">
+              <span class="text-chalk break-all">kalyanvalki2000@gmail.com</span>
+              <span class="text-volt uppercase text-[11px] shrink-0">Copy</span>
+            </button>
+
+            <button data-copy="+91-7287910162" class="copy-btn w-full flex items-center justify-between gap-3 p-4 bg-indigoDeep border border-edge hover:border-volt text-left transition-colors">
+              <span class="text-chalk">+91-7287910162</span>
+              <span class="text-volt uppercase text-[11px] shrink-0">Copy</span>
+            </button>
+
+            <div class="p-4 bg-indigoDeep border border-edge text-lavender">
+              Hyderabad, India
+            </div>
+          </div>
+
+          <p id="copy-toast" class="hidden font-mono text-xs text-volt uppercase tracking-widest">
+            ✓ Copied to clipboard
+          </p>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 bg-indigoDeep border border-edge p-6 sm:p-8 chamfer-box">
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="sender-name" class="block font-mono text-xs uppercase tracking-widest text-lavender mb-2">Name</label>
+                <input id="sender-name" type="text" required placeholder="Your Name" class="input-line w-full py-2.5 text-sm text-chalk placeholder:text-lavender/50" />
+              </div>
+              <div>
+                <label for="sender-email" class="block font-mono text-xs uppercase tracking-widest text-lavender mb-2">Email</label>
+                <input id="sender-email" type="email" required placeholder="name@company.com" class="input-line w-full py-2.5 text-sm text-chalk placeholder:text-lavender/50" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block font-mono text-xs uppercase tracking-widest text-lavender mb-2">Inquiry Scope</label>
+              <textarea id="sender-message" rows="4" required placeholder="AppSec assessment, DevSecOps pipeline integration, or engineering role..." class="input-line w-full py-2.5 text-sm text-chalk placeholder:text-lavender/50 resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <p id="form-status" class="font-mono text-xs text-volt hidden">
+                ✓ Inquiry logged. Ready to connect via kalyanvalki2000@gmail.com.
+              </p>
+              <button type="submit" class="magnetic-target spring-btn ml-auto inline-flex items-center gap-3 bg-volt hover:bg-voltHover text-void font-mono text-xs font-bold uppercase tracking-wider px-6 py-3.5 chamfer-sm">
+                <span>Send Transmission</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+      </div>
+      <!-- Modern Chamfered Seam: VoidAlt -> Void -->
+      <div class="relative w-full overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block w-full h-9 sm:h-12 -mb-px">
+          <defs>
+            <linearGradient id="seam-grad-6" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+              <stop offset="35%" stop-color="#C8FF00" stop-opacity="0.65"/>
+              <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.8"/>
+              <stop offset="65%" stop-color="#FF5E7E" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,48 L0,12 L460,12 L496,36 L944,36 L980,12 L1440,12 L1440,48 Z" fill="#07050E"/>
+          <path d="M0,12 L460,12 L496,36 L944,36 L980,12 L1440,12" fill="none" stroke="url(#seam-grad-6)" stroke-width="1.5"/>
+          <line x1="680" y1="36" x2="760" y2="36" stroke="#C8FF00" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 bg-void py-8">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-lavender">
+      <span>KALYAN VALKI // SECURITY ENGINEER</span>
+      <span>APPSEC • DEVSECOPS • VAPT</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Motion, Animated Hero Backdrop & UI Logic -->
+  <script>
+    // 1. Mobile Navigation Drawer
+    const mobileBtn = document.getElementById('mobile-nav-btn');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    const iconOpen = document.getElementById('mobile-icon-open');
+    const iconClose = document.getElementById('mobile-icon-close');
+
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileDrawer.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+    }
+
+    // 2. Rich Animated Kinetic Hero Backdrop (Constellation + Orbital Telemetry)
+    (function initHeroKineticBackdrop() {
+      const canvas = document.getElementById('hero-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let mouseX = 0.5;
+      let mouseY = 0.5;
+      let nodes = [];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width || window.innerWidth;
+        height = rect.height || 620;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(48, Math.max(24, Math.floor(width / 28)));
+        const palette = ['rgba(139, 92, 246, 0.55)', 'rgba(200, 255, 0, 0.45)', 'rgba(255, 94, 126, 0.4)'];
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 1.4 + Math.random() * 1.6,
+          color: palette[i % palette.length]
+        }));
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      const heroSection = document.getElementById('identity');
+      if (heroSection) {
+        heroSection.addEventListener('mousemove', (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          mouseX = (e.clientX - rect.left) / rect.width;
+          mouseY = (e.clientY - rect.top) / rect.height;
+        });
+      }
+
+      let t = 0;
+      function draw() {
+        t += 0.008;
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5 + (mouseX - 0.5) * 32;
+        const cy = height * 0.48 + (mouseY - 0.5) * 24;
+
+        // Subtle concentric orbital telemetry rings
+        [150, 260, 380].forEach((radius, idx) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius + Math.sin(t + idx) * 6, 0, Math.PI * 2);
+          ctx.strokeStyle = idx === 1 ? 'rgba(200, 255, 0, 0.07)' : 'rgba(139, 92, 246, 0.11)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash(idx % 2 === 0 ? [4, 10] : []);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // Update & connect constellation nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > width) a.vx *= -1;
+          if (a.y < 0 || a.y > height) a.vy *= -1;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 145) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(167, 139, 250, ${(1 - dist / 145) * 0.16})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = a.color;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // 2b. Distinct Animated Backgrounds for Every Section
+    (function initSectionBackdrops() {
+      const canvases = document.querySelectorAll('.section-bg-canvas');
+      if (!canvases.length) return;
+
+      canvases.forEach((canvas) => {
+        const type = canvas.dataset.bg;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w = 0;
+        let h = 0;
+        let t = Math.random() * 10;
+        let items = [];
+
+        function setup() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          w = rect.width || window.innerWidth;
+          h = rect.height || 520;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          if (type === 'streams') {
+            items = Array.from({ length: 18 }, (_, i) => ({
+              x: Math.random() * w,
+              y: (i + 0.5) * (h / 18),
+              len: 60 + Math.random() * 140,
+              speed: 0.55 + Math.random() * 0.9,
+              color: i % 3 === 0 ? 'rgba(255, 94, 126, 0.24)' : i % 2 === 0 ? 'rgba(200, 255, 0, 0.20)' : 'rgba(139, 92, 246, 0.26)'
+            }));
+          } else if (type === 'matrix') {
+            const cols = Math.max(14, Math.floor(w / 64));
+            items = Array.from({ length: cols }, (_, i) => ({
+              x: (i + 0.5) * (w / cols),
+              y: Math.random() * h,
+              len: 40 + Math.random() * 80,
+              speed: 0.45 + Math.random() * 0.75,
+              color: i % 4 === 0 ? 'rgba(200, 255, 0, 0.20)' : 'rgba(139, 92, 246, 0.22)'
+            }));
+          } else if (type === 'radar') {
+            items = Array.from({ length: 22 }, () => ({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              phase: Math.random() * Math.PI * 2
+            }));
+          } else if (type === 'sonar') {
+            items = Array.from({ length: 26 }, () => ({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1 + Math.random() * 1.5,
+              vy: -0.2 - Math.random() * 0.3
+            }));
+          }
+        }
+
+        setup();
+        window.addEventListener('resize', setup);
+
+        let isVisible = true;
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+          }, { rootMargin: '120px' });
+          obs.observe(canvas);
+        }
+
+        function render(forceFirstFrame) {
+          if (isVisible || forceFirstFrame) {
+            t += 0.012;
+            ctx.clearRect(0, 0, w, h);
+
+            if (type === 'streams') {
+              items.forEach((s) => {
+                s.x += s.speed;
+                if (s.x - s.len > w) s.x = -s.len;
+                const grad = ctx.createLinearGradient(s.x - s.len, s.y, s.x, s.y);
+                grad.addColorStop(0, 'transparent');
+                grad.addColorStop(1, s.color);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(s.x - s.len, s.y);
+                ctx.lineTo(s.x, s.y);
+                ctx.stroke();
+
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+              });
+            } else if (type === 'radar') {
+              const cx = w * 0.72;
+              const cy = h * 0.5;
+              [120, 220, 320, 420].forEach((r, idx) => {
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.strokeStyle = idx === 1 ? 'rgba(200, 255, 0, 0.09)' : 'rgba(139, 92, 246, 0.12)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              });
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.arc(cx, cy, 420, t, t + 0.55);
+              ctx.closePath();
+              ctx.fillStyle = 'rgba(200, 255, 0, 0.045)';
+              ctx.fill();
+
+              items.forEach((p) => {
+                const alpha = 0.15 + 0.25 * Math.abs(Math.sin(t * 1.4 + p.phase));
+                ctx.strokeStyle = `rgba(196, 181, 253, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(p.x - 4, p.y);
+                ctx.lineTo(p.x + 4, p.y);
+                ctx.moveTo(p.x, p.y - 4);
+                ctx.lineTo(p.x, p.y + 4);
+                ctx.stroke();
+              });
+            } else if (type === 'matrix') {
+              items.forEach((col) => {
+                col.y += col.speed;
+                if (col.y - col.len > h) col.y = -col.len;
+                const grad = ctx.createLinearGradient(col.x, col.y - col.len, col.x, col.y);
+                grad.addColorStop(0, 'transparent');
+                grad.addColorStop(1, col.color);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(col.x, col.y - col.len);
+                ctx.lineTo(col.x, col.y);
+                ctx.stroke();
+
+                ctx.fillStyle = col.color;
+                ctx.fillRect(col.x - 1.5, col.y - 1.5, 3, 3);
+              });
+            } else if (type === 'waves') {
+              const colors = ['rgba(139, 92, 246, 0.20)', 'rgba(200, 255, 0, 0.14)', 'rgba(255, 94, 126, 0.15)'];
+              colors.forEach((col, idx) => {
+                ctx.beginPath();
+                for (let x = 0; x <= w; x += 24) {
+                  const y = h * (0.35 + idx * 0.15) + Math.sin(x * 0.0045 + t + idx * 1.4) * (28 + idx * 10);
+                  if (x === 0) ctx.moveTo(x, y);
+                  else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = col;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+              });
+            } else if (type === 'sonar') {
+              const cx = w * 0.25;
+              const cy = h * 0.52;
+              for (let k = 0; k < 4; k++) {
+                const progress = ((t * 0.35 + k * 0.25) % 1);
+                const radius = progress * 460;
+                const alpha = (1 - progress) * 0.22;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.strokeStyle = k % 2 === 0 ? `rgba(255, 94, 126, ${alpha})` : `rgba(200, 255, 0, ${alpha})`;
+                ctx.lineWidth = 1.25;
+                ctx.stroke();
+              }
+              items.forEach((dot) => {
+                dot.y += dot.vy;
+                if (dot.y < 0) dot.y = h;
+                ctx.beginPath();
+                ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(181, 174, 208, 0.28)';
+                ctx.fill();
+              });
+            }
+          }
+          requestAnimationFrame(() => render(false));
+        }
+        render(true);
+      });
+    })();
+
+    // 3. Magnetic Buttons & Custom Cursor Inertia
+    (function initMagneticAndCursor() {
+      const cursor = document.getElementById('kinetic-cursor');
+      if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let cx = window.innerWidth / 2;
+        let cy = window.innerHeight / 2;
+        let tx = cx;
+        let ty = cy;
+
+        window.addEventListener('mousemove', (e) => {
+          tx = e.clientX;
+          ty = e.clientY;
+        });
+
+        function follow() {
+          cx += (tx - cx) * 0.22;
+          cy += (ty - cy) * 0.22;
+          cursor.style.left = cx + 'px';
+          cursor.style.top = cy + 'px';
+          requestAnimationFrame(follow);
+        }
+        follow();
+      }
+
+      document.querySelectorAll('.magnetic-target').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const dx = (e.clientX - rect.left - rect.width / 2) * 0.22;
+          const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
+          el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.02)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = '';
+        });
+      });
+
+      // 3D Tilt & Direction-Aware Spotlight
+      document.querySelectorAll('.tilt-surface').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          const rx = ((y / rect.height) - 0.5) * -4;
+          const ry = ((x / rect.width) - 0.5) * 4;
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    })();
+
+    // 4. GSAP ScrollTrigger Animations (Preserve opacity: 1 for static capture reliability)
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-stagger', {
+        y: 22,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: 'power3.out'
+      });
+
+      gsap.utils.toArray('section article, .arsenal-item').forEach((item) => {
+        gsap.from(item, {
+          y: 18,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      });
+    }
+
+    // 5. Scroll Velocity Bar & Active Rail Dot
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      const bar = document.getElementById('scroll-velocity-bar');
+      if (bar) {
+        bar.style.height = Math.max(12, Math.min(100, progress)) + '%';
+      }
+
+      const sections = ['identity', 'operations', 'utilities', 'arsenal', 'credentials', 'transmission'];
+      let current = 'identity';
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 220) {
+          current = id;
+        }
+      });
+
+      document.querySelectorAll('.rail-dot').forEach((dot) => {
+        const isActive = dot.dataset.rail === current;
+        dot.classList.toggle('bg-volt', isActive);
+        dot.classList.toggle('border-volt', isActive);
+        dot.classList.toggle('border-lavender/50', !isActive);
+      });
+    });
+
+    // 6. Interactive Security Utilities Workbench
+    const utilitiesData = [
+      {
+        badge: 'ML RUNTIME PROTECTION',
+        index: 'UTILITY // 01 OF 05',
+        title: 'Proactive Defense Engine',
+        desc: 'ML-based utility for real-time detection and blocking of SQL injection, XSS, OS command injection, and server-side template injection (SSTI) in web applications.',
+        flow: ['HTTP Request', 'ML Feature Classifier', 'Block SQLi / XSS / SSTI'],
+        tags: 'SQL Injection • XSS • OS Command Injection • SSTI'
+      },
+      {
+        badge: 'AUTOMATED EXTRACTION',
+        index: 'UTILITY // 02 OF 05',
+        title: 'Report Parser',
+        desc: 'Automated tool extracting vulnerability data from scanner-generated reports into structured files containing vulnerability name, severity, and description.',
+        flow: ['Raw Scanner Output', 'Schema Extractor', 'Structured CSV / JSON'],
+        tags: 'Scanner Normalization • Severity Triage • Structured Export'
+      },
+      {
+        badge: 'PYTHON OFFENSIVE UTILITY',
+        index: 'UTILITY // 03 OF 05',
+        title: 'Broken Authentication Scanner',
+        desc: 'Python-based utility automating detection of broken authentication and improper access control vulnerabilities across web endpoints.',
+        flow: ['Session Matrix', 'Privilege Replay', 'Access Flaw Flagged'],
+        tags: 'Python • Broken Auth • Access Control • OWASP Top 10'
+      },
+      {
+        badge: 'REMEDIATION WORKFLOW',
+        index: 'UTILITY // 04 OF 05',
+        title: 'Jira Ticket Creator',
+        desc: 'Automation utility creating and assigning Jira tickets from parsed vulnerability reports, sending email notifications with ticket IDs, and mapping findings to owners via an inventory list.',
+        flow: ['Parsed Findings', 'Inventory Owner Map', 'Jira Ticket + Email'],
+        tags: 'Jira API • Owner Mapping • Automated Notifications'
+      },
+      {
+        badge: 'AI SECURITY TELEMETRY',
+        index: 'UTILITY // 05 OF 05',
+        title: 'LLM Security Insights Integration',
+        desc: 'Integrated LLMs into security dashboards for automated analysis, trend reports, and actionable insights from enterprise security metrics.',
+        flow: ['Security Metrics', 'LLM Synthesis Engine', 'Executive Trend Insights'],
+        tags: 'LLM Analytics • Security Dashboards • Trend Intelligence'
+      }
+    ];
+
+    document.querySelectorAll('.util-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.util);
+        const data = utilitiesData[idx];
+        if (!data) return;
+
+        document.querySelectorAll('.util-btn').forEach((b) => {
+          b.classList.remove('bg-volt', 'text-void', 'border-volt');
+          b.classList.add('bg-indigoDeep', 'text-chalk', 'border-edge');
+          const sub = b.querySelector('span:first-child');
+          if (sub) sub.classList.add('text-lavender');
+        });
+
+        btn.classList.remove('bg-indigoDeep', 'text-chalk', 'border-edge');
+        btn.classList.add('bg-volt', 'text-void', 'border-volt');
+        const activeSub = btn.querySelector('span:first-child');
+        if (activeSub) activeSub.classList.remove('text-lavender');
+
+        document.getElementById('util-badge').textContent = data.badge;
+        document.getElementById('util-index').textContent = data.index;
+        document.getElementById('util-title').textContent = data.title;
+        document.getElementById('util-desc').textContent = data.desc;
+        document.getElementById('util-tags').textContent = data.tags;
+
+        const visual = document.getElementById('util-visual');
+        visual.innerHTML = `
+          <span class="px-3 py-1.5 bg-indigoRaise border border-volt/50 text-volt">${data.flow[0]}</span>
+          <span class="text-lavender">→</span>
+          <span class="px-3 py-1.5 bg-indigoRaise border border-violetCore/50 text-chalk">${data.flow[1]}</span>
+          <span class="text-lavender">→</span>
+          <span class="px-3 py-1.5 bg-indigoRaise border border-coral/50 text-coral">${data.flow[2]}</span>
+        `;
+      });
+    });
+
+    // 7. Arsenal Category Filter
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('bg-volt', 'text-void', 'font-bold');
+          b.classList.add('bg-indigoDeep', 'border', 'border-edge', 'text-lavender');
+        });
+        btn.classList.remove('bg-indigoDeep', 'border', 'border-edge', 'text-lavender');
+        btn.classList.add('bg-volt', 'text-void', 'font-bold');
+
+        document.querySelectorAll('.arsenal-item').forEach((item) => {
+          if (filter === 'all' || item.dataset.cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 8. Copy to Clipboard & Form Feedback
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.copy;
+        if (navigator.clipboard && val) {
+          navigator.clipboard.writeText(val).catch(() => {});
+        }
+        const toast = document.getElementById('copy-toast');
+        if (toast) {
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+      });
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = document.getElementById('form-status');
+        if (status) status.classList.remove('hidden');
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
